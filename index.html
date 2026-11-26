@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>April Nuqui Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: calm, precise, professional; a QA analyst's portfolio read by hiring managers
+   IDEA a clean test-run report: every claim behaves like a verified test result
+   PICTURE a release test-run panel: 27 market cells all passing, gateways and test types as result rows
+   COLOUR white ground, near-black ink, one sober blue #1f4fd1, pale blue panel fields
+   TYPE Libre Franklin 800 for titles, Libre Franklin for text
+   LAYOUT laptop: name and intro left, test-run panel right; phone: name, panel, then sections stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1117);--ink:light-dark(#14171f,#e9ecf3);--mute:light-dark(#555c6b,#a3aaba);--blue:light-dark(#1f4fd1,#7da0ff);--soft:light-dark(#eef2fc,#161c2b);--line:light-dark(#dde2ee,#262d3d);--panel:light-dark(#ffffff,#121826)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.soft{background:var(--soft)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap}
+nav b{font-weight:800;margin-right:auto}
+nav .links{display:flex;gap:4px;overflow-x:auto}
+nav .links a{flex:none;color:var(--ink);text-decoration:none;padding:10px 10px;border-radius:6px;font-size:15px}
+nav .links a:hover{background:var(--soft)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-weight:800;font-size:clamp(40px,6vw,64px)}
+h2{font-weight:800;font-size:clamp(28px,3.4vw,40px);margin-bottom:24px}
+h3{font-weight:600;font-size:20px;margin-bottom:8px}
+p{margin:0 0 14px;max-width:68ch}
+.role{font-size:20px;color:var(--blue);font-weight:600;margin:14px 0 18px}
+.lede{font-size:18px;color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;font-weight:600;text-decoration:none;border:1.5px solid var(--blue)}
+.btn.main{background:var(--blue);color:var(--bg)}
+.btn.main:hover{filter:brightness(1.08)}
+.btn.alt{color:var(--blue)}
+.btn.alt:hover{background:var(--soft)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;color:var(--mute);font-size:15px}
+.run{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 1px 0 var(--line),0 12px 30px -18px rgba(20,30,60,.35)}
+.runhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}
+.runhead strong{font-size:17px}
+.pass{display:inline-flex;align-items:center;gap:6px;color:var(--blue);font-weight:600;font-size:14px;white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.grid27{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin:4px 0 8px}
+.cell{aspect-ratio:1;border-radius:6px;background:var(--blue);display:grid;place-items:center;animation:pop .5s both}
+.cell svg{width:52%;height:52%}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.cell{animation:none}}
+.big{display:flex;align-items:center;gap:10px;margin:10px 0 16px}
+.big span:first-child{flex:none;font-weight:800;font-size:clamp(36px,4vw,48px);line-height:1;color:var(--blue)}
+.big span:last-child{color:var(--mute);font-size:15px}
+.rows{display:grid;gap:0}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.row span:last-child{white-space:nowrap;color:var(--mute)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tag{font-size:14px;padding:5px 11px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.case dl{margin:12px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px}
+.case dt{font-weight:600;color:var(--blue)}
+.case dd{margin:0}
+.samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.note{font-size:14px;color:var(--mute);margin-bottom:20px}
+.ticket{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ticket header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 18px;background:var(--soft);border-bottom:1px solid var(--line)}
+.ticket header b{font-size:16px}
+.chip{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap;border:1px solid currentColor}
+.hi{color:#c2261b}
+:root[data-theme=dark] .hi{color:#ff8a80}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hi{color:#ff8a80}}
+.ticket .body{padding:16px 18px}
+.ticket h4{margin:14px 0 6px;font-size:15px}
+.ticket h4:first-child{margin-top:0}
+.ticket ol,.ticket ul{margin:0;padding-left:20px}
+.ticket li{margin-bottom:4px}
+.meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:15px}
+.meta span:nth-child(odd){color:var(--mute)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;background:var(--soft)}
+.ok{color:var(--blue);font-weight:600;white-space:nowrap}
+.tl{display:grid;gap:0}
+.job{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:22px 0;border-top:1px solid var(--line)}
+.job:first-child{border-top:0;padding-top:0}
+.when{color:var(--mute);font-size:15px;white-space:nowrap}
+.job ul{margin:8px 0 0;padding-left:20px}
+.job li{margin-bottom:6px}
+.awards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.award b{display:block;font-size:30px;font-weight:800;color:var(--blue);line-height:1.1;margin-bottom:6px}
+.contact{background:var(--blue);color:#fff}
+.contact h2{color:#fff}
+.contact p{color:#e6ecff}
+.contact .list{display:flex;flex-wrap:wrap;gap:14px 36px;margin-top:18px;font-size:17px}
+.contact .list span{display:block;font-size:14px;color:#c9d6ff}
+.contact a{color:#fff;font-weight:600;overflow-wrap:anywhere}
+footer{padding:22px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.cases,.samples{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav .links{display:none}.job{grid-template-columns:minmax(0,1fr);gap:6px}.awards{grid-template-columns:minmax(0,1fr)}.grid27{gap:4px}.run{padding:16px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);flex:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>April Nuqui</b><div class="links"><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#samples">Work samples</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></div></nav>
+
+<header class="band"><div class="wrap hero">
+  <div>
+    <h1>April Nuqui</h1>
+    <p class="role">Software QA Analyst · Manual, API &amp; E2E Testing</p>
+    <p class="lede">I test e-commerce platforms end to end, from checkout and payment gateways to large multi-market migrations. Over 3+ years at Amare Global, I validated the move of 27 international markets to a new shop platform and was twice named a Pinnacle Performer.</p>
+    <div class="btns">
+      <a class="btn main" href="#contact">Get in touch</a>
+      <a class="btn alt" href="https://www.linkedin.com/in/april-nuqui-78448a220" target="_blank" rel="noopener">LinkedIn profile</a>
+    </div>
+    <div class="facts"><span>Pampanga, Philippines</span><span>Open to remote roles</span><span>BS Computer Science</span></div>
+  </div>
+  <div class="run" aria-label="Summary of migration testing">
+    <div class="runhead"><strong>Release test run: new shop migration</strong><span class="pass"><span class="dot"></span>Validated</span></div>
+    <div class="grid27" id="g27"></div>
+    <div class="big"><span>27</span><span>international markets validated with end-to-end and integration testing</span></div>
+    <div class="rows">
+      <div class="row"><span>Payment gateways: Nexio, Adyen, PayU</span><span>Checkout verified</span></div>
+      <div class="row"><span>Regression &amp; performance testing</span><span>Stability improved</span></div>
+      <div class="row"><span>Release &amp; production readiness checks</span><span>Shipped</span></div>
+      <div class="row"><span>Defects tracked in Jira through fix validation</span><span>Closed out</span></div>
+    </div>
+  </div>
+</div></header>
+
+<section class="band soft" id="skills"><div class="wrap">
+  <h2>Skills and tools</h2>
+  <div class="skills" id="skills-grid"></div>
+</div></section>
+
+<section class="band" id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <div class="cases">
+    <article class="card case">
+      <h3>27-market platform migration</h3>
+      <p>Amare Global moved its international shops from a legacy platform to a new e-commerce platform.</p>
+      <dl>
+        <dt>My role</dt><dd>End-to-end and integration testing for each market, comparing new-shop behaviour against the legacy site.</dd>
+        <dt>Scope</dt><dd>Markets across the US, Canada, Asia, Europe and ANZ.</dd>
+        <dt>Result</dt><dd>All 27 markets validated and ready for release, with defects logged, retested and closed in Jira.</dd>
+      </dl>
+    </article>
+    <article class="card case">
+      <h3>Payment gateway and checkout testing</h3>
+      <p>Checkout reliability across several payment providers and regions.</p>
+      <dl>
+        <dt>My role</dt><dd>Functional and API testing of Nexio, Adyen and PayU checkout transactions.</dd>
+        <dt>Tools</dt><dd>Chrome DevTools to inspect network calls and console errors; BrowserStack for cross-browser checks.</dd>
+        <dt>Result</dt><dd>Reliable checkout transactions across gateways, with issues caught before release.</dd>
+      </dl>
+    </article>
+    <article class="card case">
+      <h3>Regression and release readiness</h3>
+      <p>Keeping a live storefront stable while new features ship.</p>
+      <dl>
+        <dt>My role</dt><dd>Regression and performance testing each release, plus production readiness checks before go-live.</dd>
+        <dt>Result</dt><dd>Improved platform stability and faster fixes through clear, reproducible Jira reports.</dd>
+      </dl>
+    </article>
+    <article class="card case">
+      <h3>AI-assisted testing</h3>
+      <p>Using Claude to speed up QA work without lowering the bar.</p>
+      <dl>
+        <dt>My role</dt><dd>AI-assisted test case drafting, test scenario coverage checks and automation support.</dd>
+        <dt>Result</dt><dd>Faster test preparation, with every case reviewed and run by me.</dd>
+      </dl>
+    </article>
+  </div>
+</div></section>
+
+<section class="band soft" id="samples"><div class="wrap">
+  <h2>Work samples</h2>
+  <p class="note">Sample work written for this portfolio against a generic online store. It shows my format and is not taken from any employer's systems.</p>
+  <div class="samples">
+    <article class="ticket">
+      <header><b>BUG-142 · Order total ignores promo code after changing shipping country</b><span class="chip hi">High</span></header>
+      <div class="body">
+        <div class="meta"><span>Environment</span><span>Staging · Chrome 131 · Windows 11</span><span>Component</span><span>Checkout / Promotions</span></div>
+        <h4>Steps to reproduce</h4>
+        <ol><li>Add any product to the cart and go to checkout.</li><li>Apply promo code SAVE10. Total shows 10% off.</li><li>Change shipping country from United States to Canada.</li><li>Check the order summary.</li></ol>
+        <h4>Expected</h4><p>Discount stays applied and the total is recalculated in CAD.</p>
+        <h4>Actual</h4><p>Discount line disappears but the promo field still shows SAVE10 as applied. The customer is charged full price.</p>
+        <h4>Evidence</h4>
+        <ul><li>Screenshot of order summary before and after</li><li>DevTools: the recalculation request is sent without the promo code in its payload</li></ul>
+      </div>
+    </article>
+    <article class="ticket">
+      <header><b>Test cases · Promo code at checkout</b><span class="chip" style="color:var(--blue)">4 cases</span></header>
+      <div class="body scroll">
+        <table class="stack">
+          <thead><tr><th>ID</th><th>Scenario</th><th>Expected result</th><th>Status</th></tr></thead>
+          <tbody id="tc"></tbody>
+        </table>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band" id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <div class="tl">
+    <div class="job"><div class="when">Feb 2023 – Nov 2026</div><div>
+      <h3>Software Quality Assurance Specialist · Amare Global</h3>
+      <ul>
+        <li>Validated the migration of 27 international markets through end-to-end and integration testing.</li>
+        <li>Executed manual and API testing to verify functionality, integrations and system reliability.</li>
+        <li>Tested Nexio, Adyen and PayU payment gateways to ensure reliable checkout transactions.</li>
+        <li>Used Chrome DevTools for debugging, troubleshooting and investigating platform issues.</li>
+        <li>Leveraged Claude for AI-assisted test case creation, testing and automation support.</li>
+        <li>Improved platform stability through regression and performance testing.</li>
+        <li>Accelerated defect resolution through detailed Jira reporting and fix validation.</li>
+        <li>Ensured successful delivery through release testing and production readiness checks.</li>
+      </ul>
+    </div></div>
+    <div class="job"><div class="when">Mar 2022 – Jan 2023</div><div>
+      <h3>Claims Collection Specialist · CORE</h3>
+      <ul>
+        <li>Handled 20–25 calls and 15–25 emails daily with clients and insurance adjusters, resolving payment and claims issues.</li>
+        <li>Investigated complex claims and negotiated fair settlements, closing 50% of unresolved cases using Xactimate.</li>
+      </ul>
+    </div></div>
+    <div class="job"><div class="when">Oct 2016 – Jul 2021</div><div>
+      <h3>Collection Specialist · Unifin Inc.</h3>
+      <ul>
+        <li>Managed 200+ daily inbound and outbound calls, resolving payment issues and preventing escalations.</li>
+        <li>Consistently exceeded 100% of monthly collection targets.</li>
+        <li>Recognised as a model example in new-hire training and calibration for call quality.</li>
+      </ul>
+    </div></div>
+    <div class="job"><div class="when">Jan 2013 – Jun 2016</div><div>
+      <h3>Collection Agent · iQor Philippines</h3>
+      <ul><li>Managed U.S. past-due accounts, explaining payment options and arranging installment plans while keeping call quality and compliance high.</li></ul>
+    </div></div>
+  </div>
+</div></section>
+
+<section class="band soft"><div class="wrap">
+  <h2>Awards and education</h2>
+  <div class="awards">
+    <div class="card award"><b>2×</b>Pinnacle Performer Award, Amare Global, for outstanding QA performance</div>
+    <div class="card award"><b>BS</b>Computer Science, AMA Computer College</div>
+    <div class="card award"><b>IICRC</b>Certified Technician, restoration industry (2023), 87% on the CPT exam</div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Let's work together</h2>
+  <p>I'm looking for remote QA roles where careful testing protects real customers and revenue. I'd be glad to talk.</p>
+  <div class="list">
+    <div><span>Email</span><a href="mailto:aprilnuqui000@gmail.com">aprilnuqui000@gmail.com</a></div>
+    <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/april-nuqui-78448a220" target="_blank" rel="noopener">linkedin.com/in/april-nuqui-78448a220</a></div>
+    <div><span>Location</span>Pampanga, Philippines · Remote</div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">© 2026 April Nuqui</div></footer>
+
+<script>
+{
+  const check='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  const g=document.getElementById('g27');
+  g.innerHTML=Array.from({length:27},(_,i)=>`<div class="cell" style="animation-delay:${i*35}ms">${check}</div>`).join('');
+
+  const skills=[
+    ['Testing types',['Manual','Functional','Regression','API','End-to-end','Integration','UAT','Cross-browser','Performance']],
+    ['Test design',['Test case design','Test scenarios','Requirements review','Defect reporting','QA documentation','Test reporting']],
+    ['Tools',['Jira','Chrome DevTools','BrowserStack','SQL (basic)','Claude (AI-assisted QA)','Zendesk']],
+    ['Domain',['E-commerce','Checkout & payments','Nexio','Adyen','PayU','Headless CMS (ContentStack)','Agile / Scrum']]
+  ];
+  document.getElementById('skills-grid').innerHTML=skills.map(([h,t])=>`<div class="card"><h3>${h}</h3><div class="tags">${t.map(x=>`<span class="tag">${x}</span>`).join('')}</div></div>`).join('');
+
+  const tc=[
+    ['TC-01','Valid code applied to eligible cart','10% discount shown in summary and total','Pass'],
+    ['TC-02','Expired code entered','Clear error message; total unchanged','Pass'],
+    ['TC-03','Shipping country changed after code applied','Discount kept; total recalculated in new currency','Fail · BUG-142'],
+    ['TC-04','Code removed before payment','Discount line removed; total back to full price','Pass']
+  ];
+  document.getElementById('tc').innerHTML=tc.map(r=>`<tr><td data-l="ID">${r[0]}</td><td data-l="Scenario">${r[1]}</td><td data-l="Expected">${r[2]}</td><td data-l="Status" class="${r[3].startsWith('Pass')?'ok':'hi'}" style="white-space:nowrap;font-weight:600">${r[3]}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
