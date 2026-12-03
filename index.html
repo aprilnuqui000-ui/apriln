@@ -58,6 +58,7 @@ tr:last-child td{border-bottom:0}
 .shot.empty img{display:none}
 .shot.empty::before{content:"Add your screenshot here";display:grid;place-items:center;min-height:180px;background:repeating-linear-gradient(45deg,#EEF5F8,#EEF5F8 12px,#E4EFF3 12px,#E4EFF3 24px);color:#4A6072;font-weight:600}
 .shot figcaption{padding:.8rem 1rem;font-size:.95rem}
+.cert{display:block;width:100%;height:auto;margin-top:.75rem;border:1px solid var(--line);border-radius:8px}
 .quotes{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 blockquote{margin:0;background:var(--ink);color:#fff;border-radius:12px;padding:1.6rem;border-bottom:6px solid var(--sun)}
 blockquote p{margin:0 0 1rem;font-size:1.1rem}
@@ -73,7 +74,7 @@ footer.site a{color:var(--sun)}
 </head>
 <body>
 <nav aria-label="Main"><div class="wrap">
-<a href="#expertise">Expertise</a><a href="#qa">QA samples</a><a href="#kind-words">Testimonials</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+<a href="#expertise">Expertise</a><a href="#qa">QA samples</a><a href="#kind-words">Testimonials</a><a href="#experience">Experience</a><a href="#awards">Awards</a><a href="#contact">Contact</a>
 </div></nav>
 
 <header class="hero"><div class="wrap">
@@ -161,8 +162,20 @@ footer.site a{color:var(--sun)}
 <ul><li>Managed 200+ daily calls and consistently exceeded 100% of monthly targets.</li><li>Recognised as a model example in new-hire training and calibration.</li></ul></div>
 <div class="job c"><h3>Collection Agent · iQor Philippines</h3><p class="meta">Jan 2013 – Jun 2016</p>
 <ul><li>Managed U.S. past-due accounts and arranged installment plans with high call quality and compliance.</li></ul></div>
-<p class="meta">BS Computer Science, AMA Computer College · IICRC Certified Technician (2023)</p>
 </div></section>
+
+<section id="awards" class="band"><div class="wrap">
+<h2>Awards and certifications</h2>
+<div class="grid">
+<article class="card qa"><h3>Pinnacle Performer Award (2x)</h3>
+<p>Recognised twice for outstanding QA performance at Amare Global.</p>
+<img class="cert" src="images/pinnacle-award.png" alt="Pinnacle Performer Award" onerror="this.remove()"></article>
+<article class="card col"><h3>IICRC Certified Technician</h3>
+<p>Restoration industry certification, 2023. Passed the CPT exam with 87%.</p>
+<img class="cert" src="images/iicrc-certificate.png" alt="IICRC certificate" onerror="this.remove()"></article>
+<article class="card va"><h3>BS Computer Science</h3>
+<p>AMA Computer College.</p></article>
+</div></div></section>
 </main>
 
 <footer class="site" id="contact"><div class="wrap">
